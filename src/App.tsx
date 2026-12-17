@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BrowserRouter, Route, Routes } from 'react-router-dom';
+import { HashRouter, Route, Routes } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { Navbar } from './components/Navbar';
 import { CreateEventModal } from './components/CreateEventModal';
@@ -11,7 +11,7 @@ export function App() {
 
   return (
     <AuthProvider>
-      <BrowserRouter>
+      <HashRouter>
         <Navbar onOpenCreate={() => setCreateOpen(true)} />
         <Routes>
           <Route path="/" element={<HomePage onOpenCreate={() => setCreateOpen(true)} />} />
@@ -19,7 +19,7 @@ export function App() {
           <Route path="/e/:eventId" element={<EventPage />} />
         </Routes>
         <CreateEventModal isOpen={createOpen} onClose={() => setCreateOpen(false)} />
-      </BrowserRouter>
+      </HashRouter>
     </AuthProvider>
   );
 }
