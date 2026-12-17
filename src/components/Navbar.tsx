@@ -31,11 +31,11 @@ export function Navbar({ onOpenCreate }: NavbarProps) {
 
         <nav className="nav-links">
           {location.pathname === '/' && (
-            <a href="#how-it-works" className="btn btn-ghost btn-sm">
+            <a href="#how-it-works" className="btn btn-ghost btn-sm nav-hide-mobile">
               How it works
             </a>
           )}
-          <Link to="/e/demo" className="btn btn-ghost btn-sm" id="nav-demo-link">
+          <Link to="/e/demo" className="btn btn-ghost btn-sm nav-hide-mobile" id="nav-demo-link">
             Live Demo
           </Link>
           <button
