@@ -190,6 +190,9 @@ select {
 }
 
 @media (max-width: 640px) {
+  .navbar {
+    padding-top: max(env(safe-area-inset-top, 0px), 28px);
+  }
   .container {
     padding: 0 16px;
   }
