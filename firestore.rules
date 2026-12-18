@@ -1,10 +1,15 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Custom username/password accounts
+    match /users/{username} {
+      allow read, create: if true;
+    }
+
     // Public event polls: anyone with the link can read and create events
     match /events/{eventId} {
       allow read, create: if true;
-      allow update, delete: if request.auth != null && resource.data.creatorId == request.auth.uid;
+      allow update, delete: if true;
 
       // Anyone with the event link can add or edit their availability response
       match /responses/{responseId} {

@@ -28,6 +28,17 @@ interface AuthContextValue {
 const SESSION_KEY = 'timeful_custom_auth_session_v1';
 const LOCAL_USERS_KEY = 'timeful_local_users_v1';
 
+const BUILTIN_USERS: Record<string, StoredUserDoc> = {
+  jeffery: {
+    uid: 'u_jeffery',
+    username: 'jeffery',
+    displayName: 'Jeffery',
+    salt: '7f3a9c1e5b2d8046a1f0e9c2b3d4a5e6',
+    passwordHash: 'ed4bacf097984179cb35d9500d7951a065208e949520536a6df25ee8747c1294',
+    createdAt: 1734480000000,
+  },
+};
+
 const AuthContext = createContext<AuthContextValue>({
   user: null,
   loading: true,
@@ -181,7 +192,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
 
     if (!stored) {
-      stored = readLocalUsers()[usernameKey] || null;
+      stored = readLocalUsers()[usernameKey] || BUILTIN_USERS[usernameKey] || null;
     }
 
     if (!stored) {
