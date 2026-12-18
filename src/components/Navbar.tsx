@@ -4,20 +4,12 @@ import { useAuth } from '../context/AuthContext';
 
 interface NavbarProps {
   onOpenCreate: () => void;
+  onOpenAuth: () => void;
 }
 
-export function Navbar({ onOpenCreate }: NavbarProps) {
-  const { user, signInWithGoogle, signOut } = useAuth();
+export function Navbar({ onOpenCreate, onOpenAuth }: NavbarProps) {
+  const { user, signOut } = useAuth();
   const location = useLocation();
-
-  const handleSignIn = async () => {
-    try {
-      await signInWithGoogle();
-    } catch (err) {
-      console.error('Sign in failed:', err);
-      alert('Google Sign-In requires enabling Google provider in Firebase Auth Console.');
-    }
-  };
 
   return (
     <header className="navbar">
@@ -49,7 +41,7 @@ export function Navbar({ onOpenCreate }: NavbarProps) {
           </button>
 
           {user ? (
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginLeft: 4 }}>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginLeft: 4 }}>
               <span
                 style={{
                   fontSize: '0.85rem',
@@ -57,17 +49,17 @@ export function Navbar({ onOpenCreate }: NavbarProps) {
                   color: 'var(--text-secondary)',
                   display: 'inline-flex',
                   alignItems: 'center',
-                  gap: 6,
+                  gap: 5,
                 }}
               >
                 <UserIcon size={15} />
-                {user.displayName || user.email?.split('@')[0]}
+                {user.displayName || user.username}
               </span>
               <button
                 type="button"
                 className="btn btn-ghost btn-sm"
                 onClick={signOut}
-                title="Sign out"
+                title="登出"
                 id="nav-signout-btn"
               >
                 <LogOut size={15} />
@@ -77,7 +69,7 @@ export function Navbar({ onOpenCreate }: NavbarProps) {
             <button
               type="button"
               className="btn btn-secondary btn-sm"
-              onClick={handleSignIn}
+              onClick={onOpenAuth}
               id="nav-signin-btn"
             >
               Sign in
